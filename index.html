@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TAPKART — Dijital Kartvizit Sistemi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #0a0a0a; --bg-card: #111111; --bg-hover: #1a1a1a;
+            --text: #ffffff; --text-muted: #a0a0a0; --accent: #00d4aa;
+            --accent-dark: #00b894; --pro: #3b82f6; --premium: #8b5cf6; --border: #222222;
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden;
+        }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        @keyframes glow { 0%, 100% { box-shadow: 0 0 20px rgba(0, 212, 170, 0.3); } 50% { box-shadow: 0 0 40px rgba(0, 212, 170, 0.6); } }
+        .animate { opacity: 0; animation: fadeInUp 0.8s ease forwards; }
+        .delay-1 { animation-delay: 0.1s; } .delay-2 { animation-delay: 0.2s; } .delay-3 { animation-delay: 0.3s; }
+        .divider { height: 1px; background: linear-gradient(90deg, transparent, var(--border), transparent); margin: 0 auto; max-width: 800px; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+        .hero {
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            text-align: center; padding: 80px 24px; position: relative; overflow: hidden;
+        }
+        .hero::before {
+            content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: radial-gradient(circle at 50% 50%, rgba(0, 212, 170, 0.08) 0%, transparent 50%);
+            animation: float 6s ease-in-out infinite;
+        }
+        .hero-content { position: relative; z-index: 1; }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(0, 212, 170, 0.1); border: 1px solid rgba(0, 212, 170, 0.3);
+            color: var(--accent); padding: 8px 20px; border-radius: 50px;
+            font-size: 0.85rem; font-weight: 500; margin-bottom: 32px; animation: fadeIn 0.6s ease forwards;
+        }
+        .hero-badge .dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; animation: pulse 2s ease infinite; }
+        .hero h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 800; line-height: 1.1; margin-bottom: 24px; letter-spacing: -0.02em; }
+        .hero h1 span { background: linear-gradient(135deg, var(--accent), #00b4d8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero p { font-size: clamp(1.1rem, 2.5vw, 1.35rem); color: var(--text-muted); max-width: 600px; margin: 0 auto 40px; font-weight: 400; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 10px; padding: 16px 40px;
+            border-radius: 12px; font-size: 1.1rem; font-weight: 600; text-decoration: none;
+            transition: all 0.3s ease; border: none; cursor: pointer;
+        }
+        .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-dark)); color: #000; animation: glow 3s ease infinite; }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 20px 40px rgba(0, 212, 170, 0.3); }
+        .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); margin-left: 16px; }
+        .btn-outline:hover { background: var(--bg-hover); border-color: var(--accent); }
+        .how-it-works { padding: 100px 0; }
+        .section-header { text-align: center; margin-bottom: 64px; }
+        .section-header h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 700; margin-bottom: 12px; }
+        .section-header p { color: var(--text-muted); font-size: 1.1rem; }
+        .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; }
+        .step-card {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px;
+            padding: 40px 32px; text-align: center; transition: all 0.4s ease; position: relative; overflow: hidden;
+        }
+        .step-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, var(--accent), #00b4d8); transform: scaleX(0); transition: transform 0.4s ease;
+        }
+        .step-card:hover::before { transform: scaleX(1); }
+        .step-card:hover { transform: translateY(-8px); border-color: rgba(0, 212, 170, 0.3); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4); }
+        .step-icon {
+            width: 72px; height: 72px; background: linear-gradient(135deg, rgba(0, 212, 170, 0.15), rgba(0, 180, 216, 0.15));
+            border-radius: 20px; display: flex; align-items: center; justify-content: center;
+            font-size: 2rem; margin: 0 auto 24px;
+        }
+        .step-card h3 { font-size: 1.3rem; font-weight: 600; margin-bottom: 12px; }
+        .step-card p { color: var(--text-muted); font-size: 0.95rem; }
+        .packages { padding: 100px 0; }
+        .packages-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; align-items: start; }
+        .package-card {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 24px;
+            padding: 40px 32px; position: relative; transition: all 0.4s ease;
+        }
+        .package-card:hover { transform: translateY(-6px); }
+        .package-card.popular {
+            border-color: var(--pro); background: linear-gradient(180deg, rgba(59, 130, 246, 0.08), var(--bg-card)); transform: scale(1.05);
+        }
+        .package-card.popular:hover { transform: scale(1.05) translateY(-6px); }
+        .popular-badge {
+            position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+            background: linear-gradient(135deg, var(--pro), #2563eb); color: white;
+            padding: 6px 20px; border-radius: 50px; font-size: 0.8rem; font-weight: 600;
+            display: flex; align-items: center; gap: 6px;
+        }
+        .package-header { text-align: center; margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+        .package-name { font-size: 1.1rem; font-weight: 600; margin-bottom: 4px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .package-price { font-size: 2.5rem; font-weight: 800; margin: 16px 0 4px; }
+        .package-price span { font-size: 1rem; font-weight: 400; color: var(--text-muted); }
+        .package-monthly { color: var(--accent); font-weight: 600; font-size: 0.95rem; }
+        .package-features { list-style: none; margin-bottom: 32px; }
+        .package-features li {
+            padding: 10px 0; display: flex; align-items: center; gap: 12px;
+            color: var(--text-muted); font-size: 0.95rem;
+        }
+        .package-features li::before { content: '✓'; color: var(--accent); font-weight: 700; font-size: 1.1rem; flex-shrink: 0; }
+        .package-btn { width: 100%; text-align: center; justify-content: center; padding: 14px; border-radius: 12px; font-weight: 600; }
+        .btn-green { background: linear-gradient(135deg, #22c55e, #16a34a); color: white; }
+        .btn-blue { background: linear-gradient(135deg, var(--pro), #2563eb); color: white; }
+        .btn-purple { background: linear-gradient(135deg, var(--premium), #7c3aed); color: white; }
+        .free-badge {
+            text-align: center; margin-top: 48px; padding: 20px;
+            background: linear-gradient(135deg, rgba(0, 212, 170, 0.1), rgba(0, 180, 216, 0.1));
+            border: 1px solid rgba(0, 212, 170, 0.2); border-radius: 16px;
+            font-size: 1.1rem; font-weight: 600; color: var(--accent);
+        }
+        .benefits { padding: 100px 0; }
+        .benefits-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; }
+        .benefit-item {
+            display: flex; align-items: flex-start; gap: 16px; padding: 24px;
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; transition: all 0.3s ease;
+        }
+        .benefit-item:hover { border-color: rgba(0, 212, 170, 0.3); transform: translateX(8px); }
+        .benefit-icon {
+            width: 48px; height: 48px; background: linear-gradient(135deg, rgba(0, 212, 170, 0.15), rgba(0, 180, 216, 0.15));
+            border-radius: 12px; display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; flex-shrink: 0;
+        }
+        .benefit-text h4 { font-size: 1.1rem; font-weight: 600; margin-bottom: 4px; }
+        .benefit-text p { color: var(--text-muted); font-size: 0.9rem; }
+        .contact { padding: 100px 0; text-align: center; }
+        .contact-box {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 24px;
+            padding: 60px 40px; max-width: 600px; margin: 0 auto;
+        }
+        .contact-box h2 { font-size: 2rem; margin-bottom: 16px; }
+        .contact-box p { color: var(--text-muted); margin-bottom: 32px; font-size: 1.1rem; }
+        .whatsapp-btn {
+            display: inline-flex; align-items: center; gap: 12px;
+            background: linear-gradient(135deg, #25d366, #128c7e); color: white;
+            padding: 18px 48px; border-radius: 16px; font-size: 1.2rem;
+            font-weight: 600; text-decoration: none; transition: all 0.3s ease;
+        }
+        .whatsapp-btn:hover { transform: translateY(-3px); box-shadow: 0 20px 40px rgba(37, 211, 102, 0.3); }
+        .apply { padding: 100px 0; text-align: center; }
+        .apply-box {
+            background: linear-gradient(135deg, rgba(0, 212, 170, 0.08), rgba(0, 180, 216, 0.08));
+            border: 1px solid rgba(0, 212, 170, 0.2); border-radius: 24px; padding: 80px 40px;
+        }
+        .apply-box h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin-bottom: 16px; }
+        .apply-box p { color: var(--text-muted); font-size: 1.1rem; max-width: 500px; margin: 0 auto 40px; }
+        footer { padding: 60px 24px 40px; text-align: center; border-top: 1px solid var(--border); }
+        .footer-brand {
+            font-size: 1.5rem; font-weight: 800;
+            background: linear-gradient(135deg, var(--accent), #00b4d8);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            margin-bottom: 24px;
+        }
+        .footer-links { display: flex; justify-content: center; gap: 32px; margin-bottom: 24px; flex-wrap: wrap; }
+        .footer-links a { color: var(--text-muted); text-decoration: none; font-size: 0.95rem; transition: color 0.3s; display: flex; align-items: center; gap: 8px; }
+        .footer-links a:hover { color: var(--accent); }
+        .footer-copy { color: var(--text-muted); font-size: 0.85rem; }
+        @media (max-width: 768px) {
+            .hero { padding: 60px 20px; }
+            .btn-outline { margin-left: 0; margin-top: 12px; }
+            .package-card.popular { transform: scale(1); }
+            .package-card.popular:hover { transform: scale(1) translateY(-6px); }
+            .contact-box, .apply-box { padding: 40px 24px; }
+        }
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge"><span class="dot"></span>NFC & QR Teknolojisi</div>
+            <h1 class="animate delay-1">Müşteriniz Size<br><span>Tek Dokunuşla Ulaşsın</span></h1>
+            <p class="animate delay-2">İşletmeniz için NFC ve QR destekli dijital kartvizit sistemi. Müşterileriniz sizi aramak zorunda kalmadan tek dokunuşla size ulaşır.</p>
+            <div class="animate delay-3">
+                <a href="https://forms.gle/B9HAasnrqK39Zp529" class="btn btn-primary" target="_blank">Hemen Başla →</a>
+                <a href="https://wa.me/905315189880" class="btn btn-outline" target="_blank">WhatsApp'tan Sor</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- NASIL ÇALIŞIR -->
+    <section class="how-it-works">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>📲 NASIL ÇALIŞIR?</h2>
+                <p>3 basit adımda dijital dönüşüm</p>
+            </div>
+            <div class="steps">
+                <div class="step-card reveal">
+                    <div class="step-icon">📍</div>
+                    <h3>1. Etiketi Yapıştır</h3>
+                    <p>Kapınıza veya kasanıza NFC etiketini yerleştirin. Kurulum 30 saniye sürer.</p>
+                </div>
+                <div class="step-card reveal">
+                    <div class="step-icon">📱</div>
+                    <h3>2. Müşteri Dokundursun</h3>
+                    <p>Telefonunu NFC veya QR ile okutsun. Her telefonda çalışır, uygulama gerekmez.</p>
+                </div>
+                <div class="step-card reveal">
+                    <div class="step-icon">🤝</div>
+                    <h3>3. Size Ulaşsın</h3>
+                    <p>WhatsApp, arama veya konumla size gelsin. İletişim hiç bu kadar kolay olmamıştı.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- PAKETLER -->
+    <section class="packages">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>📦 PAKETLER</h2>
+                <p>İşletmenize en uygun çözümü seçin</p>
+            </div>
+            <div class="packages-grid">
+                <div class="package-card reveal">
+                    <div class="package-header">
+                        <div class="package-name">🟢 TEMEL PAKET</div>
+                        <div class="package-price">650 TL <span>/ tek seferlik</span></div>
+                        <div class="package-monthly">+ 199 TL / ay</div>
+                    </div>
+                    <ul class="package-features">
+                        <li>Dijital Sayfa</li>
+                        <li>WhatsApp + Arama + Konum</li>
+                        <li>QR Kod</li>
+                        <li>Basit Tasarım</li>
+                    </ul>
+                    <a href="https://forms.gle/B9HAasnrqK39Zp529" class="btn btn-green package-btn" target="_blank">Seç →</a>
+                </div>
+
+                <div class="package-card popular reveal">
+                    <div class="popular-badge">⭐ En Çok Tercih Edilen</div>
+                    <div class="package-header">
+                        <div class="package-name">🔵 PRO PAKET</div>
+                        <div class="package-price">1100 TL <span>/ tek seferlik</span></div>
+                        <div class="package-monthly">+ 299 TL / ay</div>
+                    </div>
+                    <ul class="package-features">
+                        <li>Temel Paketin Tümü</li>
+                        <li>Instagram + Google Yorum</li>
+                        <li>Logo ile Özel Tasarım</li>
+                        <li>1 Adet NFC Etiket</li>
+                    </ul>
+                    <a href="https://forms.gle/B9HAasnrqK39Zp529" class="btn btn-blue package-btn" target="_blank">Seç →</a>
+                </div>
+
+                <div class="package-card reveal">
+                    <div class="package-header">
+                        <div class="package-name">🟣 PREMIUM PAKET</div>
+                        <div class="package-price">1800 TL <span>/ tek seferlik</span></div>
+                        <div class="package-monthly">+ 499 TL / ay</div>
+                    </div>
+                    <ul class="package-features">
+                        <li>Pro Paketin Tümü</li>
+                        <li>Özel Tasarım</li>
+                        <li>Logo Tasarımı</li>
+                        <li>2-3 NFC Etiket</li>
+                        <li>Öncelikli Destek</li>
+                    </ul>
+                    <a href="https://forms.gle/B9HAasnrqK39Zp529" class="btn btn-purple package-btn" target="_blank">Seç →</a>
+                </div>
+            </div>
+            <div class="free-badge reveal">🎁 İlk Ay Ücretsiz Kullanım — Risk yok, hemen deneyin!</div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- FAYDALAR -->
+    <section class="benefits">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>💬 MÜŞTERİLER NE KAZANIR?</h2>
+                <p>İşletmenizi bir adım öne taşıyın</p>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-item reveal">
+                    <div class="benefit-icon">📈</div>
+                    <div class="benefit-text"><h4>Daha Fazla Müşteri</h4><p>İletişim bariyerini kaldırın, dönüşümü artırın</p></div>
+                </div>
+                <div class="benefit-item reveal">
+                    <div class="benefit-icon">⚡</div>
+                    <div class="benefit-text"><h4>Daha Hızlı İletişim</h4><p>Anında WhatsApp veya arama ile bağlantı</p></div>
+                </div>
+                <div class="benefit-item reveal">
+                    <div class="benefit-icon">✨</div>
+                    <div class="benefit-text"><h4>Profesyonel Görünüm</h4><p>Modern teknoloji ile fark yaratın</p></div>
+                </div>
+                <div class="benefit-item reveal">
+                    <div class="benefit-icon">🎯</div>
+                    <div class="benefit-text"><h4>Tek Noktadan Ulaşım</h4><p>Tüm iletişim kanalları tek bir dokunuşta</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- İLETİŞİM -->
+    <section class="contact">
+        <div class="container">
+            <div class="contact-box reveal">
+                <h2>📞 Hemen İletişime Geçin</h2>
+                <p>Sorularınız mı var? WhatsApp'tan anında yanıt alın.</p>
+                <a href="https://wa.me/905315189880" class="whatsapp-btn" target="_blank">💬 WhatsApp'tan Yaz</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- BAŞVURU -->
+    <section class="apply">
+        <div class="container">
+            <div class="apply-box reveal">
+                <h2>🧾 Hemen Başvurun</h2>
+                <p>Sisteminizi kurmak için formu doldurun, 24 saat içinde size dönüş yapalım.</p>
+                <a href="https://forms.gle/B9HAasnrqK39Zp529" class="btn btn-primary" target="_blank" style="font-size: 1.2rem; padding: 20px 56px;">Formu Doldur →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-brand">TAPKART</div>
+        <div class="footer-links">
+            <a href="mailto:tapkart.business@gmail.com">📧 tapkart.business@gmail.com</a>
+            <a href="https://instagram.com/tapkart.tr" target="_blank">📱 @tapkart.tr</a>
+            <a href="https://wa.me/905315189880" target="_blank">📲 0531 518 98 80</a>
+        </div>
+        <div class="footer-copy">© 2026 TAPKART. Tüm hakları saklıdır.</div>
+    </footer>
+
+    <script>
+        const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+        }, observerOptions);
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+
+</body>
+</html>
